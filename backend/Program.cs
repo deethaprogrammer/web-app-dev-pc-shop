@@ -2,6 +2,7 @@
 
 using Data;
 using PcShop.Services.Builds;
+using PcShop.Services.Users;
 
 public class Program
 {
@@ -14,6 +15,7 @@ public class Program
         s_builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(s_builder.Configuration.GetConnectionString("DefaultConnection")));
         s_builder.Services.AddControllers();
         s_builder.Services.AddScoped<IBuildService, BuildService>();
+        s_builder.Services.AddScoped<IUserService, UserService>();
 
         s_app = s_builder.Build();
 
