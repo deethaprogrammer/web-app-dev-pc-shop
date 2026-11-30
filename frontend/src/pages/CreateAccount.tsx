@@ -10,7 +10,7 @@
                     <label className="mt-4">Username</label>
                     <input type="password" className="border-2 border-b-black rounded-sm"/>
 
-                    <label className="">E-mailadres</label>
+                    <label className="">E-mailadress</label>
                     <input type="email" className="border-2 border-b-black rounded-sm"/>
 
                     <label className="">Password</label>
