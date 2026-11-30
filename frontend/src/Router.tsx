@@ -9,6 +9,7 @@ import MyBuilds from '#pages/MyBuilds';
 import Login from '#pages/Login';
 import CommPc from '#pages/CommPc';
 import CommStick from '#pages/CommSticker';
+import CreateAccount from '#pages/CreateAccount';
 
 export default function Router()
 {
@@ -23,6 +24,7 @@ export default function Router()
           <Route path="/Login" element={<Login />} />
           <Route path="/community/pc" element={<CommPc />} />
           <Route path="/community/sticker" element={<CommStick />} />
+          <Route path="/CreateAccount" element={<CreateAccount />} />
         </Routes>
     )
 }
