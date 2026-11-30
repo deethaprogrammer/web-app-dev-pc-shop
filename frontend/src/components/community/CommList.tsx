@@ -11,13 +11,13 @@ export function CommunityList({ Comm }: CommunityList)
     return null;
   }
   return (
-    <div className="w-full h-full border bg-white">
+    <>
       {Comm.map((comm) => (
         <CommCard
           key={comm.id}
           comm={comm}
         />
       ))}
-    </div>
+    </>
   )
 }

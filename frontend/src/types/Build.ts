@@ -1,6 +1,6 @@
 export type Build = {
     type: "Build";
-    id: number;
+    id: string;
     title: string;
     price: number;
 }

@@ -1,7 +1,10 @@
-﻿namespace PcShop;
+﻿using PcShop.Seeders;
+
+namespace PcShop;
 
 using Data;
-using PcShop.Services.Builds;
+using Services.Builds;
+using Repositories.Builds;
 
 public class Program
 {
@@ -13,14 +16,27 @@ public class Program
         s_builder.Services.AddOpenApi();
         s_builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(s_builder.Configuration.GetConnectionString("DefaultConnection")));
         s_builder.Services.AddControllers();
+        s_builder.Services.AddScoped<IBuildRepository, BuildRepository>();
         s_builder.Services.AddScoped<IBuildService, BuildService>();
+
+        s_builder.Services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+            {
+                policy.WithOrigins("http://localhost:3000")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+            });
+        });
 
         s_app = s_builder.Build();
 
         await RunMigrations();
+        await SeedData();
         EnableSwagger();
 
         s_app.UseHttpsRedirection();
+        s_app.UseCors();
         s_app.MapControllers();
 
 
@@ -75,6 +91,19 @@ public class Program
             .GetRequiredService<AppDbContext>();
 
         await db.Database.MigrateAsync();
+    }
+
+    private static async Task SeedData()
+    {
+        if (s_app == null)
+        {
+            return;
+        }
+
+        using var scope = s_app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        await DbSeeder.SeedAsync(db);
     }
 
     record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
