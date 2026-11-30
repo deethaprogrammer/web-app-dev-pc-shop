@@ -9,7 +9,7 @@ export default function Login(){
                 </h1>
 
                 <form className="flex flex-col gap-2">
-                    <label className="mt-4">E-mailadres</label>
+                    <label className="mt-4">E-mailadress</label>
                     <input type="email" className="border-2 border-b-black rounded-sm"/>
 
                     <label className="">Password</label>
