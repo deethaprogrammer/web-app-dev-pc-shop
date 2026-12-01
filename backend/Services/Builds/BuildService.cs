@@ -19,6 +19,12 @@ public class BuildService : IBuildService
         return builds.Select(ToDto).ToList();
     }
 
+    public async Task<List<BuildDto>> GetAllByRoleAsync(int roleLevel)
+    {
+        var builds = await _builds.GetByRoleAsync(roleLevel);
+        return builds.Select(ToDto).ToList();
+    }
+
     public async Task<List<BuildDto>> GetByUserAsync(Guid userId)
     {
         var builds = await _builds.GetByUserAsync(userId);
