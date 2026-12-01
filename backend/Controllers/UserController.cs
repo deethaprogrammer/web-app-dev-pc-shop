@@ -5,7 +5,7 @@ using PcShop.Services.Users;
 
 namespace PcShop.Controllers;
 
-[Controller]
+[ApiController]
 [Route("api/users")]
 public class UserController : ControllerBase
 {
