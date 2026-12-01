@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
-
-
+import { baseUrl, errorFromResponse } from "../api/apiClient";
 
 
 export default function Create(){
@@ -13,15 +12,20 @@ export default function Create(){
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
 
+      if (password !== confirmPassword) {
+        setMessage("Passwords do not match.");
+        return;
+      }
+
       try {
-        const response = await fetch("http://localhost:5124/api/users", {
+        const response = await fetch(`${baseUrl}/api/users`, {
           method: "POST",
           headers: { "Content-type": "application/json" },
           body: JSON.stringify({username, emailAddress: email, password})
         });
 
         if (!response.ok) {
-          throw new Error(`request failed (${response.status})`);
+          throw await errorFromResponse(response);
         }
 
         setMessage("Account created.")
@@ -45,6 +49,7 @@ export default function Create(){
                       placeholder="Enter your username"
                       value={username}
                       onChange={event => setUsername(event.target.value)}
+                      required
                     />
 
                     <label className="">E-mailadress</label>
@@ -54,6 +59,7 @@ export default function Create(){
                       placeholder="user@example.com"
                       value={email}
                       onChange={event => setEmail(event.target.value)}
+                      required
                     />
 
                     <label className="">Password</label>
@@ -63,6 +69,7 @@ export default function Create(){
                       placeholder="Enter your password"
                       value={password}
                       onChange={event => setPassword(event.target.value)}
+                      required
                     />
 
                     <label className="">Confirm password</label>
@@ -72,6 +79,7 @@ export default function Create(){
                       placeholder="Confirm your password"
                       value={confirmPassword}
                       onChange={event => setConfirmPassword(event.target.value)}
+                      required
                     />
 
                     <button type="submit" className="mt-5 rounded-lg bg-olive-700 text-lg font-semibold text-white shadow transition-colors hover:bg-olive-800">
