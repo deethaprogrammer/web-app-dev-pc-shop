@@ -17,17 +17,23 @@ export default function Community(){
         <>
 
         <div className=" absolute px-6 py-6 grid w-full max-w-full h-9/10 gap-6 grid-rows-2 ">
-            <div className=" relative bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
+            <div className="flex flex-col gap-2 min-h-0">
+              <h2 className="text-xl font-bold">Community builds</h2>
+              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
                 <CommunityList
-                  Comm={builds.slice(0,10)}
-                />
-                <CommButton title="See all pc builds" page="/community/pc" />
+                    Comm={builds.slice(0,10)}
+                  />
+                  <CommButton title="See all pc builds" page="/community/pc" />
+              </div>
             </div>
-            <div className=" relative bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
-                <CommunityList
-                  Comm={[]}
-                />
-                <CommButton title="See all stickers" page="/community/sticker" />
+            <div>
+              <h2 className="text-xl font-bold">Community stickers</h2>
+              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
+                  <CommunityList
+                    Comm={[]}
+                  />
+                  <CommButton title="See all stickers" page="/community/sticker" />
+              </div>
             </div>
 
         </div>
