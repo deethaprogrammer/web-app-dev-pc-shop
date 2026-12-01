@@ -17,6 +17,11 @@ public class BuildRepository : Repository<Build>, IBuildRepository
             .Where(b => b.UserId == userId)
             .ToListAsync();
 
+    public async Task<List<Build>> GetByRoleAsync(int roleLevel)
+        => await _context.Builds
+            .Where(b => b.User.RoleLevel == roleLevel)
+            .ToListAsync();
+
     public async Task<BuildComponentBridge?> GetComponentAsync(Guid buildId, Guid componentId)
         => await _context.BuildComponentBridges
             .FirstOrDefaultAsync(bc => bc.BuildId == buildId && bc.ComponentId == componentId);

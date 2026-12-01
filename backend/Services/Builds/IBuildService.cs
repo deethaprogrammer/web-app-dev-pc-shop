@@ -5,6 +5,7 @@ using Dtos.Builds;
 public interface IBuildService
 {
     Task<List<BuildDto>> GetAllAsync();
+    Task<List<BuildDto>> GetAllByRoleAsync(int roleLevel);
     Task<List<BuildDto>> GetByUserAsync(Guid userId);
     Task<BuildDto?> GetByIdAsync(Guid id);
     Task<BuildDto> CreateAsync(CreateBuildDto dto);
