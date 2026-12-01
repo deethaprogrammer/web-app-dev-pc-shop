@@ -1,4 +1,5 @@
-﻿using PcShop.Dtos.Identity;
+﻿using Microsoft.AspNetCore.Identity;
+using PcShop.Dtos.Identity;
 using PcShop.Models.Identity;
 using PcShop.Repositories;
 
@@ -7,6 +8,7 @@ namespace PcShop.Services.Users;
 public class UserService : IUserService
 {
     private readonly IRepository<User> _users;
+    private PasswordHasher<User> _hasher = new();
 
     public UserService(IRepository<User> users)
     {
@@ -31,8 +33,8 @@ public class UserService : IUserService
         {
             Username = dto.Username,
             EmailAddress = dto.EmailAddress,
-            PasswordHash = dto.Password,
         };
+        user.PasswordHash = _hasher.HashPassword(user, dto.Password);
 
         _users.Add(user);
         await _users.SaveChangesAsync();
