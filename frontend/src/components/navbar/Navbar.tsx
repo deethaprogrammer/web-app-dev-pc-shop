@@ -21,6 +21,7 @@ export default function Navbar(){
                     <NavbarButton title='Create' page='/create'/>
                     <NavbarButton title='Pre builts' page='/prebuilts'/>
                     <NavbarButton title='Community' page='/community'/>
+                    <NavbarButton title='About' page='/about'/>
                 </div>
 
                 <div className='flex items-center gap-3'>
