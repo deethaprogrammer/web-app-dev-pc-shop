@@ -1,6 +1,7 @@
 ﻿namespace PcShop;
 
 using Data;
+using PcShop.Repositories;
 using PcShop.Services.Builds;
 using PcShop.Services.Users;
 
@@ -14,6 +15,14 @@ public class Program
         s_builder.Services.AddOpenApi();
         s_builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(s_builder.Configuration.GetConnectionString("DefaultConnection")));
         s_builder.Services.AddControllers();
+        s_builder.Services.AddCors(options =>
+            options.AddDefaultPolicy(policy =>
+                policy.WithOrigins("http://localhost:3000", "http://localhost:5173", "http://localhost:5124")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod()));
+
+        s_builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
         s_builder.Services.AddScoped<IBuildService, BuildService>();
         s_builder.Services.AddScoped<IUserService, UserService>();
 
@@ -23,6 +32,7 @@ public class Program
         EnableSwagger();
 
         s_app.UseHttpsRedirection();
+        s_app.UseCors();
         s_app.MapControllers();
 
         s_app.Run();
