@@ -7,7 +7,7 @@ export async function  errorFromResponse(response: Response): Promise<Error> {
             return new Error(problem.title);
         }
     } catch {
-
+        //....
     }
     return new Error(`request failed with status ${response.status}`);
 }
