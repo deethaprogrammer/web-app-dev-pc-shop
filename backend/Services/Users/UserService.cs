@@ -33,8 +33,10 @@ public class UserService : IUserService
         {
             Username = dto.Username,
             EmailAddress = dto.EmailAddress,
+            RoleLevel = 1
         };
         user.PasswordHash = _hasher.HashPassword(user, dto.Password);
+        user.CreatedAt = DateTime.UtcNow;
 
         _users.Add(user);
         await _users.SaveChangesAsync();
