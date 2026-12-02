@@ -18,11 +18,6 @@ public class Program
         s_builder.Services.AddOpenApi();
         s_builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(s_builder.Configuration.GetConnectionString("DefaultConnection")));
         s_builder.Services.AddControllers();
-        s_builder.Services.AddCors(options =>
-            options.AddDefaultPolicy(policy =>
-                policy.WithOrigins("http://localhost:3000", "http://localhost:5173", "http://localhost:5124")
-                    .AllowAnyHeader()
-                    .AllowAnyMethod()));
 
         s_builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
@@ -34,7 +29,7 @@ public class Program
         {
             options.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://localhost:3000")
+                policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
                     .AllowAnyHeader()
                     .AllowAnyMethod();
             });
