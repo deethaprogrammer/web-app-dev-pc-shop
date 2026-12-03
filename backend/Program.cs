@@ -3,7 +3,9 @@
 namespace PcShop;
 
 using Data;
-using Services.Builds;
+using PcShop.Repositories;
+using PcShop.Services.Builds;
+using PcShop.Services.Users;
 using Repositories.Builds;
 
 public class Program
@@ -16,14 +18,18 @@ public class Program
         s_builder.Services.AddOpenApi();
         s_builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(s_builder.Configuration.GetConnectionString("DefaultConnection")));
         s_builder.Services.AddControllers();
+
+        s_builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
         s_builder.Services.AddScoped<IBuildRepository, BuildRepository>();
         s_builder.Services.AddScoped<IBuildService, BuildService>();
+        s_builder.Services.AddScoped<IUserService, UserService>();
 
         s_builder.Services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://localhost:3000")
+                policy.WithOrigins("http://localhost:3000", "http://localhost:5173")
                     .AllowAnyHeader()
                     .AllowAnyMethod();
             });
@@ -38,26 +44,6 @@ public class Program
         s_app.UseHttpsRedirection();
         s_app.UseCors();
         s_app.MapControllers();
-
-
-        var summaries = new[]
-        {
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        };
-
-        s_app.MapGet("/weatherforecast", () =>
-        {
-            var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-                .ToArray();
-            return forecast;
-        })
-        .WithName("GetWeatherForecast");
 
         s_app.Run();
 
