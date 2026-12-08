@@ -1,4 +1,4 @@
-﻿// using System;
+﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -28,8 +28,9 @@ namespace PcShop.Migrations
                 name: "PcComponent",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     ComponentType = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Brand = table.Column<string>(type: "text", nullable: false),
                     Model = table.Column<string>(type: "text", nullable: false),
                     CurrentPrice = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: false),
@@ -41,20 +42,21 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PcComponent", x => x.ComponentId);
+                    table.PrimaryKey("PK_PcComponent", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Port",
                 columns: table => new
                 {
-                    PortId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Type = table.Column<string>(type: "text", nullable: false),
                     Version = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Port", x => x.PortId);
+                    table.PrimaryKey("PK_Port", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -73,7 +75,8 @@ namespace PcShop.Migrations
                 name: "User",
                 columns: table => new
                 {
-                    UserId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Username = table.Column<string>(type: "text", nullable: false),
                     EmailAddress = table.Column<string>(type: "text", nullable: false),
                     PasswordHash = table.Column<string>(type: "text", nullable: false),
@@ -82,14 +85,14 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_User", x => x.UserId);
+                    table.PrimaryKey("PK_User", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Case",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     FormFactorId = table.Column<Guid>(type: "uuid", nullable: false),
                     Color = table.Column<string>(type: "text", nullable: false),
                     PanelType = table.Column<string>(type: "text", nullable: false),
@@ -99,7 +102,7 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Case", x => x.ComponentId);
+                    table.PrimaryKey("PK_Case", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Case_BoardFormFactor_FormFactorId",
                         column: x => x.FormFactorId,
@@ -107,10 +110,10 @@ namespace PcShop.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Case_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_Case_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -118,18 +121,18 @@ namespace PcShop.Migrations
                 name: "Cooling",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Type = table.Column<string>(type: "text", nullable: false),
                     HeightMm = table.Column<int>(type: "integer", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Cooling", x => x.ComponentId);
+                    table.PrimaryKey("PK_Cooling", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Cooling_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_Cooling_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -137,7 +140,7 @@ namespace PcShop.Migrations
                 name: "CPU",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Cores = table.Column<int>(type: "integer", nullable: false),
                     PerformanceCores = table.Column<int>(type: "integer", nullable: true),
                     Threads = table.Column<int>(type: "integer", nullable: false),
@@ -149,12 +152,12 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CPU", x => x.ComponentId);
+                    table.PrimaryKey("PK_CPU", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CPU_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_CPU_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -162,7 +165,7 @@ namespace PcShop.Migrations
                 name: "GPU",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     VulkanVersion = table.Column<double>(type: "double precision", precision: 10, scale: 1, nullable: false),
                     OpenglVersion = table.Column<double>(type: "double precision", precision: 10, scale: 1, nullable: true),
                     CudaCores = table.Column<int>(type: "integer", nullable: true),
@@ -180,12 +183,12 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_GPU", x => x.ComponentId);
+                    table.PrimaryKey("PK_GPU", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_GPU_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_GPU_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -193,7 +196,7 @@ namespace PcShop.Migrations
                 name: "Motherboard",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     FormFactorId = table.Column<Guid>(type: "uuid", nullable: false),
                     Socket = table.Column<string>(type: "text", nullable: false),
                     PcieSlots = table.Column<int>(type: "integer", nullable: false),
@@ -205,7 +208,7 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Motherboard", x => x.ComponentId);
+                    table.PrimaryKey("PK_Motherboard", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Motherboard_BoardFormFactor_FormFactorId",
                         column: x => x.FormFactorId,
@@ -213,10 +216,10 @@ namespace PcShop.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Motherboard_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_Motherboard_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -224,7 +227,7 @@ namespace PcShop.Migrations
                 name: "NetworkCard",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     WifiType = table.Column<string>(type: "text", nullable: false),
                     BluetoothType = table.Column<string>(type: "text", nullable: true),
                     MaxSpeed = table.Column<int>(type: "integer", nullable: false),
@@ -232,12 +235,12 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_NetworkCard", x => x.ComponentId);
+                    table.PrimaryKey("PK_NetworkCard", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_NetworkCard_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_NetworkCard_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -245,19 +248,19 @@ namespace PcShop.Migrations
                 name: "PSU",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Wattage = table.Column<int>(type: "integer", nullable: false),
                     Rating = table.Column<string>(type: "text", nullable: true),
                     Modular = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PSU", x => x.ComponentId);
+                    table.PrimaryKey("PK_PSU", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PSU_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_PSU_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -265,7 +268,7 @@ namespace PcShop.Migrations
                 name: "RAM",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Type = table.Column<string>(type: "text", nullable: false),
                     Frequency = table.Column<int>(type: "integer", nullable: false),
                     Size = table.Column<int>(type: "integer", nullable: false),
@@ -274,12 +277,12 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RAM", x => x.ComponentId);
+                    table.PrimaryKey("PK_RAM", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_RAM_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_RAM_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -287,18 +290,18 @@ namespace PcShop.Migrations
                 name: "Sticker",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     WidthMm = table.Column<int>(type: "integer", nullable: false),
                     HeightMm = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Sticker", x => x.ComponentId);
+                    table.PrimaryKey("PK_Sticker", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Sticker_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_Sticker_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -306,22 +309,22 @@ namespace PcShop.Migrations
                 name: "Storage",
                 columns: table => new
                 {
-                    ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     FormFactorId = table.Column<Guid>(type: "uuid", nullable: false),
                     StorageSize = table.Column<int>(type: "integer", nullable: false),
                     Speed = table.Column<int>(type: "integer", nullable: false),
                     Type = table.Column<int>(type: "integer", nullable: false),
-                    Heatsink = table.Column<int>(type: "integer", nullable: true),
+                    HasHeatsink = table.Column<bool>(type: "boolean", nullable: true),
                     Wattage = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Storage", x => x.ComponentId);
+                    table.PrimaryKey("PK_Storage", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Storage_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_Storage_PcComponent_Id",
+                        column: x => x.Id,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Storage_StorageFormFactor_FormFactorId",
@@ -335,19 +338,19 @@ namespace PcShop.Migrations
                 name: "Build",
                 columns: table => new
                 {
-                    BuildId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserId = table.Column<Guid>(type: "uuid", nullable: false),
                     CalculatedPrice = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Build", x => x.BuildId);
+                    table.PrimaryKey("PK_Build", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Build_User_UserId",
                         column: x => x.UserId,
                         principalTable: "User",
-                        principalColumn: "UserId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -355,8 +358,9 @@ namespace PcShop.Migrations
                 name: "Order",
                 columns: table => new
                 {
-                    OrderId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Status = table.Column<int>(type: "integer", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -366,12 +370,12 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Order", x => x.OrderId);
+                    table.PrimaryKey("PK_Order", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Order_User_UserId",
                         column: x => x.UserId,
                         principalTable: "User",
-                        principalColumn: "UserId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -390,13 +394,13 @@ namespace PcShop.Migrations
                         name: "FK_PortsBridge_Motherboard_MotherboardId",
                         column: x => x.MotherboardId,
                         principalTable: "Motherboard",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_PortsBridge_Port_PortId",
                         column: x => x.PortId,
                         principalTable: "Port",
-                        principalColumn: "PortId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -415,13 +419,13 @@ namespace PcShop.Migrations
                         name: "FK_BuildComponentBridge_Build_BuildId",
                         column: x => x.BuildId,
                         principalTable: "Build",
-                        principalColumn: "BuildId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_BuildComponentBridge_PcComponent_ComponentId",
                         column: x => x.ComponentId,
                         principalTable: "PcComponent",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -429,7 +433,8 @@ namespace PcShop.Migrations
                 name: "CustomDesign",
                 columns: table => new
                 {
-                    CustomDesignId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     CaseComponentId = table.Column<Guid>(type: "uuid", nullable: false),
                     StickerId = table.Column<Guid>(type: "uuid", nullable: false),
                     BuildId = table.Column<Guid>(type: "uuid", nullable: false),
@@ -440,24 +445,24 @@ namespace PcShop.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CustomDesign", x => x.CustomDesignId);
+                    table.PrimaryKey("PK_CustomDesign", x => x.Id);
                     table.ForeignKey(
                         name: "FK_CustomDesign_Build_BuildId",
                         column: x => x.BuildId,
                         principalTable: "Build",
-                        principalColumn: "BuildId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_CustomDesign_Case_CaseComponentId",
                         column: x => x.CaseComponentId,
                         principalTable: "Case",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_CustomDesign_Sticker_StickerId",
                         column: x => x.StickerId,
                         principalTable: "Sticker",
-                        principalColumn: "ComponentId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -475,13 +480,13 @@ namespace PcShop.Migrations
                         name: "FK_BuildBridge_Build_BuildId",
                         column: x => x.BuildId,
                         principalTable: "Build",
-                        principalColumn: "BuildId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_BuildBridge_Order_OrderId",
                         column: x => x.OrderId,
                         principalTable: "Order",
-                        principalColumn: "OrderId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
