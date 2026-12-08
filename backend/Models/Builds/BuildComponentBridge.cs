@@ -11,6 +11,8 @@ public class BuildComponentBridge
     public Build Build { get; set; } = null!;
 
     public Guid ComponentId { get; set; }
+
+    [ForeignKey(nameof(ComponentId))]
     public PcComponent PcComponent { get; set; } = null!;
 
     public int Quantity { get; set; }

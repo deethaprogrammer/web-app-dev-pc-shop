@@ -24,11 +24,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Base.PcComponent", b =>
                 {
-                    b.Property<int>("ComponentId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ComponentId"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Brand")
                         .IsRequired()
@@ -67,7 +65,7 @@ namespace PcShop.Migrations
                     b.Property<int>("StockQuantity")
                         .HasColumnType("integer");
 
-                    b.HasKey("ComponentId");
+                    b.HasKey("Id");
 
                     b.ToTable("PcComponent");
 
@@ -76,11 +74,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Builds.Build", b =>
                 {
-                    b.Property<int>("BuildId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("BuildId"));
+                        .HasColumnType("uuid");
 
                     b.Property<decimal>("CalculatedPrice")
                         .HasPrecision(10, 2)
@@ -90,10 +86,10 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
 
-                    b.HasKey("BuildId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
@@ -102,11 +98,11 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Builds.BuildBridge", b =>
                 {
-                    b.Property<int>("BuildId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("OrderId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("BuildId", "OrderId");
 
@@ -117,11 +113,11 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Builds.BuildComponentBridge", b =>
                 {
-                    b.Property<int>("BuildId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("ComponentId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ComponentId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
@@ -135,17 +131,15 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Builds.CustomDesign", b =>
                 {
-                    b.Property<int>("CustomDesignId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("uuid");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("CustomDesignId"));
+                    b.Property<Guid>("BuildId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("BuildId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("CaseComponentId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("CaseComponentId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -158,8 +152,8 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("StickerId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("StickerId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("XAxis")
                         .HasColumnType("integer");
@@ -167,7 +161,7 @@ namespace PcShop.Migrations
                     b.Property<int>("YAxis")
                         .HasColumnType("integer");
 
-                    b.HasKey("CustomDesignId");
+                    b.HasKey("Id");
 
                     b.HasIndex("BuildId");
 
@@ -180,11 +174,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.FormFactor.BoardFormFactor", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -200,11 +192,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.FormFactor.StorageFormFactor", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -217,11 +207,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Identity.User", b =>
                 {
-                    b.Property<int>("UserId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserId"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -245,7 +233,7 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.HasKey("UserId");
+                    b.HasKey("Id");
 
                     b.HasIndex("EmailAddress")
                         .IsUnique();
@@ -255,11 +243,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Orders.Order", b =>
                 {
-                    b.Property<int>("OrderId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("OrderId"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -282,13 +268,13 @@ namespace PcShop.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Warranty")
                         .HasColumnType("integer");
 
-                    b.HasKey("OrderId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
@@ -297,11 +283,9 @@ namespace PcShop.Migrations
 
             modelBuilder.Entity("PcShop.Models.Ports.Port", b =>
                 {
-                    b.Property<int>("PortId")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PortId"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -314,18 +298,18 @@ namespace PcShop.Migrations
                     b.Property<string>("Version")
                         .HasColumnType("text");
 
-                    b.HasKey("PortId");
+                    b.HasKey("Id");
 
                     b.ToTable("Port");
                 });
 
             modelBuilder.Entity("PcShop.Models.Ports.PortsBridge", b =>
                 {
-                    b.Property<int>("MotherboardId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("MotherboardId")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("PortId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("PortId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
@@ -380,8 +364,8 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("FormFactorId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("FormFactorId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("MaxCpuCoolerHeightMm")
                         .HasColumnType("integer");
@@ -469,8 +453,8 @@ namespace PcShop.Migrations
                 {
                     b.HasBaseType("PcShop.Models.Base.PcComponent");
 
-                    b.Property<int>("FormFactorId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("FormFactorId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("MaxRamCapacityGb")
                         .HasColumnType("integer");
@@ -576,8 +560,8 @@ namespace PcShop.Migrations
                 {
                     b.HasBaseType("PcShop.Models.Base.PcComponent");
 
-                    b.Property<int>("FormFactorId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("FormFactorId")
+                        .HasColumnType("uuid");
 
                     b.Property<bool?>("HasHeatsink")
                         .HasColumnType("boolean");
@@ -709,22 +693,22 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.CPU", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.CPU", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("PcShop.Models.Components.Case", b =>
                 {
-                    b.HasOne("PcShop.Models.Base.PcComponent", null)
-                        .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.Case", "ComponentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("PcShop.Models.FormFactor.BoardFormFactor", "FormFactor")
                         .WithMany("Cases")
                         .HasForeignKey("FormFactorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PcShop.Models.Base.PcComponent", null)
+                        .WithOne()
+                        .HasForeignKey("PcShop.Models.Components.Case", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -735,7 +719,7 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.Cooling", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.Cooling", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -744,22 +728,22 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.GPU", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.GPU", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("PcShop.Models.Components.Motherboard", b =>
                 {
-                    b.HasOne("PcShop.Models.Base.PcComponent", null)
-                        .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.Motherboard", "ComponentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("PcShop.Models.FormFactor.BoardFormFactor", "FormFactor")
                         .WithMany("Motherboards")
                         .HasForeignKey("FormFactorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PcShop.Models.Base.PcComponent", null)
+                        .WithOne()
+                        .HasForeignKey("PcShop.Models.Components.Motherboard", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -770,7 +754,7 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.NetworkCard", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.NetworkCard", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -779,7 +763,7 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.PSU", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.PSU", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -788,7 +772,7 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.RAM", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.RAM", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -797,22 +781,22 @@ namespace PcShop.Migrations
                 {
                     b.HasOne("PcShop.Models.Base.PcComponent", null)
                         .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.Sticker", "ComponentId")
+                        .HasForeignKey("PcShop.Models.Components.Sticker", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("PcShop.Models.Components.Storage", b =>
                 {
-                    b.HasOne("PcShop.Models.Base.PcComponent", null)
-                        .WithOne()
-                        .HasForeignKey("PcShop.Models.Components.Storage", "ComponentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("PcShop.Models.FormFactor.StorageFormFactor", "FormFactor")
                         .WithMany("Storages")
                         .HasForeignKey("FormFactorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PcShop.Models.Base.PcComponent", null)
+                        .WithOne()
+                        .HasForeignKey("PcShop.Models.Components.Storage", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
