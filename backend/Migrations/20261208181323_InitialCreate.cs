@@ -50,7 +50,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
                     Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     Type = table.Column<string>(type: "text", nullable: false),
                     Version = table.Column<string>(type: "text", nullable: true)
                 },
@@ -76,7 +79,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
                     Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     Username = table.Column<string>(type: "text", nullable: false),
                     EmailAddress = table.Column<string>(type: "text", nullable: false),
                     PasswordHash = table.Column<string>(type: "text", nullable: false),
@@ -410,6 +416,7 @@ namespace PcShop.Migrations
                 {
                     BuildId = table.Column<Guid>(type: "uuid", nullable: false),
                     ComponentId = table.Column<Guid>(type: "uuid", nullable: false),
+                    PcComponentId = table.Column<Guid>(type: "uuid", nullable: false),
                     Quantity = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -422,8 +429,8 @@ namespace PcShop.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_BuildComponentBridge_PcComponent_ComponentId",
-                        column: x => x.ComponentId,
+                        name: "FK_BuildComponentBridge_PcComponent_PcComponentId",
+                        column: x => x.PcComponentId,
                         principalTable: "PcComponent",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -434,7 +441,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
                     Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     CaseComponentId = table.Column<Guid>(type: "uuid", nullable: false),
                     StickerId = table.Column<Guid>(type: "uuid", nullable: false),
                     BuildId = table.Column<Guid>(type: "uuid", nullable: false),
@@ -501,9 +511,9 @@ namespace PcShop.Migrations
                 column: "OrderId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BuildComponentBridge_ComponentId",
+                name: "IX_BuildComponentBridge_PcComponentId",
                 table: "BuildComponentBridge",
-                column: "ComponentId");
+                column: "PcComponentId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Case_FormFactorId",
