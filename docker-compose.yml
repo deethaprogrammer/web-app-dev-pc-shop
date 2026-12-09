@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:18
+    container_name: postgres-webdev
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-john}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webdev-backend
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=${DB_PORT:-5432};Database=pcshop;Username=${DB_USERNAME:-john};Password=${DB_PASSWORD:-secret}"
+      ASPNETCORE_ENVIRONMENT: ${ASP_ENVIRONMENT:-Development}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: webdev-frontend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  postgres_data:
