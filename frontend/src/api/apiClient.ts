@@ -1,4 +1,10 @@
-﻿export const baseUrl = "http://localhost:5124"
+﻿export const baseUrl = import.meta.env.VITE_API_URL;
+
+if (!baseUrl) {
+  throw new Error(
+    "VITE_API_URL is missing. Create web-app-dev-pc-shop/.env and restart the dev server.",
+  );
+}
 
 export async function errorFromResponse(response: Response): Promise<Error> {
     try {
