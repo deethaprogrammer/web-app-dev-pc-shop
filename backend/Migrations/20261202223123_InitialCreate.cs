@@ -30,6 +30,7 @@ namespace PcShop.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     ComponentType = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Brand = table.Column<string>(type: "text", nullable: false),
                     Model = table.Column<string>(type: "text", nullable: false),
                     CurrentPrice = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: false),
@@ -49,6 +50,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
+                    Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     Type = table.Column<string>(type: "text", nullable: false),
                     Version = table.Column<string>(type: "text", nullable: true)
                 },
@@ -74,6 +79,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
+                    Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     Username = table.Column<string>(type: "text", nullable: false),
                     EmailAddress = table.Column<string>(type: "text", nullable: false),
                     PasswordHash = table.Column<string>(type: "text", nullable: false),
@@ -311,7 +320,7 @@ namespace PcShop.Migrations
                     StorageSize = table.Column<int>(type: "integer", nullable: false),
                     Speed = table.Column<int>(type: "integer", nullable: false),
                     Type = table.Column<int>(type: "integer", nullable: false),
-                    Heatsink = table.Column<int>(type: "integer", nullable: true),
+                    HasHeatsink = table.Column<bool>(type: "boolean", nullable: true),
                     Wattage = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -357,6 +366,7 @@ namespace PcShop.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
                     Status = table.Column<int>(type: "integer", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -431,6 +441,10 @@ namespace PcShop.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.cs
+========
+                    Name = table.Column<string>(type: "text", nullable: false),
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.cs
                     CaseComponentId = table.Column<Guid>(type: "uuid", nullable: false),
                     StickerId = table.Column<Guid>(type: "uuid", nullable: false),
                     BuildId = table.Column<Guid>(type: "uuid", nullable: false),

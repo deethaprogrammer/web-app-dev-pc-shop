@@ -12,7 +12,11 @@ using PcShop.Data;
 namespace PcShop.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.Designer.cs
     [Migration("20261202223123_InitialCreate")]
+========
+    [Migration("20261208181323_InitialCreate")]
+>>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.Designer.cs
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -55,6 +59,10 @@ namespace PcShop.Migrations
                         .HasColumnType("boolean");
 
                     b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -143,6 +151,10 @@ namespace PcShop.Migrations
                     b.Property<Guid>("CaseComponentId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("RotationDegree")
                         .HasColumnType("integer");
 
@@ -216,6 +228,10 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
@@ -243,6 +259,10 @@ namespace PcShop.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(10, 2)
@@ -276,6 +296,10 @@ namespace PcShop.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -549,8 +573,8 @@ namespace PcShop.Migrations
                     b.Property<Guid>("FormFactorId")
                         .HasColumnType("uuid");
 
-                    b.Property<int?>("Heatsink")
-                        .HasColumnType("integer");
+                    b.Property<bool?>("HasHeatsink")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("Speed")
                         .HasColumnType("integer");

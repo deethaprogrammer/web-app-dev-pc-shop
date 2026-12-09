@@ -1,12 +1,11 @@
-﻿using PcShop.Seeders;
-
-namespace PcShop;
+﻿namespace PcShop;
 
 using Data;
 using PcShop.Repositories;
 using PcShop.Services.Builds;
 using PcShop.Services.Users;
 using Repositories.Builds;
+using Seeders;
 
 public class Program
 {
@@ -72,7 +71,7 @@ public class Program
         {
             return;
         }
-        var scope = s_app.Services.CreateScope();
+        using var scope = s_app.Services.CreateScope();
         var db = scope.ServiceProvider
             .GetRequiredService<AppDbContext>();
 
