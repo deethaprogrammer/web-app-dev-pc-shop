@@ -1,8 +1,8 @@
 import { CommunityList } from "../components/community/CommList"
 import CommButton from "../components/community/CommunityButton"
-import { getCommunityBuilds } from "../api/community.ts";
 import { useEffect, useState } from "react";
 import type { Build } from "../types/Build.ts";
+import {getCommunityBuilds} from "../api/communityBuild.ts";
 
 export default function Community(){
   const [builds, setBuilds] = useState<Build[]>([]);
