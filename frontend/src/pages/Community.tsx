@@ -2,14 +2,20 @@ import { CommunityList } from "../components/community/CommList"
 import CommButton from "../components/community/CommunityButton"
 import { useEffect, useState } from "react";
 import type { Build } from "../types/Build.ts";
+import type {Sticker} from "../types/Sticker.ts";
 import {getCommunityBuilds} from "../api/communityBuild.ts";
+import {getCommunitySticker} from "../api/communitySticker.ts";
 
 export default function Community(){
   const [builds, setBuilds] = useState<Build[]>([]);
+  const [sticker, setSticker] = useState<Sticker[]>([])
 
   useEffect(() => {
     getCommunityBuilds()
       .then((data) => setBuilds(data))
+      .catch((err) => console.error(err));
+    getCommunitySticker()
+      .then((data) => setSticker(data))
       .catch((err) => console.error(err));
   }, []);
 
@@ -30,7 +36,7 @@ export default function Community(){
               <h2 className="text-xl font-bold">Community stickers</h2>
               <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
                   <CommunityList
-                    Comm={[]}
+                    Comm={sticker.slice(0,10)}
                   />
                   <CommButton title="See all stickers" page="/community/sticker" />
               </div>
