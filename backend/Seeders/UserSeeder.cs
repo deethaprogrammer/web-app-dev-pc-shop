@@ -1,4 +1,4 @@
-﻿namespace PcShop.Seeders;
+namespace PcShop.Seeders;
 
 using Data;
 using Models.Identity;
@@ -20,6 +20,7 @@ public static class UserSeeder
             new User
             {
                 Id = AdminId,
+                Name = "Administrator",
                 Username = "admin",
                 EmailAddress = "admin@pcshop.local",
                 PasswordHash = "$2a$11$adminHashedPasswordPlaceholder",
@@ -29,6 +30,7 @@ public static class UserSeeder
             new User
             {
                 Id = JohnId,
+                Name = "John Doe",
                 Username = "john_doe",
                 EmailAddress = "john@example.com",
                 PasswordHash = "$2a$11$johnHashedPasswordPlaceholder",
@@ -38,6 +40,7 @@ public static class UserSeeder
             new User
             {
                 Id = JaneId,
+                Name = "Jane Doe",
                 Username = "jane_doe",
                 EmailAddress = "jane@example.com",
                 PasswordHash = "$2a$11$janeHashedPasswordPlaceholder",

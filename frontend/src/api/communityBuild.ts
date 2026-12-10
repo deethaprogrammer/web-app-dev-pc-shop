@@ -25,4 +25,3 @@ export async function getCommunityBuilds(): Promise<Build[]> {
         price: dto.calculatedPrice,
     }));
 }
-

@@ -10,6 +10,7 @@ import Login from '#pages/Login';
 import CommPc from '#pages/CommPc';
 import CommStick from '#pages/CommSticker';
 import CreateAccount from '#pages/CreateAccount';
+import About from '#pages/About';
 
 export default function Router()
 {
@@ -25,6 +26,7 @@ export default function Router()
           <Route path="/community/pc" element={<CommPc />} />
           <Route path="/community/sticker" element={<CommStick />} />
           <Route path="/CreateAccount" element={<CreateAccount />} />
+          <Route path="/about" element={<About />} />
         </Routes>
     )
 }

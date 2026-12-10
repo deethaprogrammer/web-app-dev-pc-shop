@@ -55,6 +55,10 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("ReleaseYear")
                         .HasColumnType("integer");
 
@@ -115,15 +119,12 @@ namespace PcShop.Migrations
                     b.Property<Guid>("ComponentId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("PcComponentId")
-                        .HasColumnType("uuid");
-
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
 
                     b.HasKey("BuildId", "ComponentId");
 
-                    b.HasIndex("PcComponentId");
+                    b.HasIndex("ComponentId");
 
                     b.ToTable("BuildComponentBridge");
                 });
@@ -139,6 +140,10 @@ namespace PcShop.Migrations
 
                     b.Property<Guid>("CaseComponentId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("RotationDegree")
                         .HasColumnType("integer");
@@ -213,6 +218,10 @@ namespace PcShop.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("text");
@@ -240,6 +249,10 @@ namespace PcShop.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(10, 2)
@@ -273,6 +286,10 @@ namespace PcShop.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -546,8 +563,8 @@ namespace PcShop.Migrations
                     b.Property<Guid>("FormFactorId")
                         .HasColumnType("uuid");
 
-                    b.Property<int?>("Heatsink")
-                        .HasColumnType("integer");
+                    b.Property<bool?>("HasHeatsink")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("Speed")
                         .HasColumnType("integer");
@@ -606,7 +623,7 @@ namespace PcShop.Migrations
 
                     b.HasOne("PcShop.Models.Base.PcComponent", "PcComponent")
                         .WithMany()
-                        .HasForeignKey("PcComponentId")
+                        .HasForeignKey("ComponentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
