@@ -12,7 +12,7 @@ using PcShop.Data;
 namespace PcShop.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261208181323_InitialCreate")]
+    [Migration("20261210164010_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
