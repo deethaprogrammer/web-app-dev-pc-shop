@@ -2,7 +2,7 @@ namespace PcShop.Dtos.Builds;
 
 public record CustomDesignDto
 {
-    public Guid CustomDesignId { get; init; }
+    public Guid Id { get; init; }
     public Guid CaseComponentId { get; init; }
     public Guid StickerId { get; init; }
     public Guid BuildId { get; init; }
