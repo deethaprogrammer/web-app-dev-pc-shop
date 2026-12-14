@@ -3,6 +3,8 @@
 using Data;
 using Repositories.Builds;
 using Repositories.Stickers;
+using Repositories.Catalog;
+using Services.Catalog;
 using Seeders;
 using Services.Builds;
 using Services.Stickers;
@@ -21,6 +23,8 @@ public class Program
         s_builder.Services.AddScoped<IBuildService, BuildService>();
         s_builder.Services.AddScoped<IStickerRepository, StickerRepository>();
         s_builder.Services.AddScoped<IStickerService, StickerService>();
+        s_builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
+        s_builder.Services.AddScoped<ICatalogService, CatalogService>();
 
         s_builder.Services.AddCors(options =>
         {
