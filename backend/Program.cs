@@ -5,6 +5,8 @@ namespace PcShop;
 using Data;
 using Services.Builds;
 using Repositories.Builds;
+using Repositories.Catalog;
+using Services.Catalog;
 
 public class Program
 {
@@ -18,6 +20,8 @@ public class Program
         s_builder.Services.AddControllers();
         s_builder.Services.AddScoped<IBuildRepository, BuildRepository>();
         s_builder.Services.AddScoped<IBuildService, BuildService>();
+        s_builder.Services.AddScoped<ICatalogRepository, CatalogRepository>();
+        s_builder.Services.AddScoped<ICatalogService, CatalogService>();
 
         s_builder.Services.AddCors(options =>
         {
