@@ -41,31 +41,29 @@ export default function Create(){
         .reduce((sum, p) => sum + p.currentPrice, 0)
 
     return(
-        <div className="flex items-center justify-center min-h-screen">
-            <div className="flex gap-4">
-                <div className="w-150 h-150 outline-1">
+        <div className="flex justify-center h-[calc(100dvh-4rem)] min-h-120 min-w-3xl px-8 py-8">
+            <div className="grid grid-cols-2 grid-rows-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 w-full max-w-308">
+                <div className="outline-1">
                     <p>temp image of pc</p>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                    <div className="w-150 h-150 outline-1 overflow-y-auto">
-                        {error && <p>Could not load parts: {error}</p>}
-                        {categories.map(({ type, label }) => (
-                            <div key={type}>
-                                <h2 className="font-bold px-4">{label}</h2>
-                                <PcPartList
-                                    pcParts={parts.filter(p => p.componentType === type)}
-                                    selectedId={selected[type]}
-                                    onSelect={selectPart}
-                                />
-                            </div>
-                        ))}
-                    </div>
+                <div className="outline-1 overflow-y-auto">
+                    {error && <p>Could not load parts: {error}</p>}
+                    {categories.map(({ type, label }) => (
+                        <div key={type}>
+                            <h2 className="font-bold px-4">{label}</h2>
+                            <PcPartList
+                                pcParts={parts.filter(p => p.componentType === type)}
+                                selectedId={selected[type]}
+                                onSelect={selectPart}
+                            />
+                        </div>
+                    ))}
+                </div>
 
-                    <div className="flex justify-end gap-2 px-4 py-2 text-lg font-bold">
-                        <span>Total</span>
-                        <span>{priceFormat.format(totalPrice)}</span>
-                    </div>
+                <div className="col-start-2 flex justify-end gap-2 px-4 py-2 text-lg font-bold">
+                    <span>Total</span>
+                    <span>{priceFormat.format(totalPrice)}</span>
                 </div>
             </div>
         </div>
