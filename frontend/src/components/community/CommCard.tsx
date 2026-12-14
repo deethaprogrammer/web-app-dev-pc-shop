@@ -7,6 +7,7 @@ export function CommCard( { comm }: CommCardProps){
     <div className="w-full h-full border bg-white p-4 flex flex-col justify-between">
       <h3 className="font-semibold">{comm.title}</h3>
       {comm.type === "Build" && <p>€ {comm.price}</p>}
+      {comm.type === "Sticker" && <img className="w-full h-48 object-contain" src={comm.imageUrl} alt={"sticker"}/>}
     </div>
   )
 }

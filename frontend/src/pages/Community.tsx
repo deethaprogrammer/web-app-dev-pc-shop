@@ -25,7 +25,7 @@ export default function Community(){
         <div className=" absolute px-6 py-6 grid w-full max-w-full h-9/10 gap-6 grid-rows-2 ">
             <div className="flex flex-col gap-2 min-h-0">
               <h2 className="text-xl font-bold">Community builds</h2>
-              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
+              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(16.6667%-12px)] border-black/10">
                 <CommunityList
                     Comm={builds.slice(0,10)}
                   />
@@ -34,7 +34,7 @@ export default function Community(){
             </div>
             <div>
               <h2 className="text-xl font-bold">Community stickers</h2>
-              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(33.33%-12px)] border-black/10">
+              <div className=" relative h-9/10 bg-black/10 border-4 gap-4 rounded-lg overflow-x-auto grid grid-flow-col auto-cols-[calc(16.6667%-12px)] border-black/10">
                   <CommunityList
                     Comm={sticker.slice(0,10)}
                   />
