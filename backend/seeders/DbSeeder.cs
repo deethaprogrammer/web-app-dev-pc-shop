@@ -8,6 +8,7 @@ public static class DbSeeder
     {
         await UserSeeder.SeedAsync(context);
 
+        await ComponentSeeder.SeedAsync(context);
 
         await BuildSeeder.SeedAsync(context);
 
