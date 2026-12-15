@@ -12,11 +12,7 @@ using PcShop.Data;
 namespace PcShop.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-<<<<<<<< HEAD:backend/Migrations/20261202223123_InitialCreate.Designer.cs
-    [Migration("20261202223123_InitialCreate")]
-========
-    [Migration("20261208181323_InitialCreate")]
->>>>>>>> origin/development:backend/Migrations/20261208181323_InitialCreate.Designer.cs
+    [Migration("20261215184933_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -126,15 +122,12 @@ namespace PcShop.Migrations
                     b.Property<Guid>("ComponentId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("PcComponentId")
-                        .HasColumnType("uuid");
-
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
 
                     b.HasKey("BuildId", "ComponentId");
 
-                    b.HasIndex("PcComponentId");
+                    b.HasIndex("ComponentId");
 
                     b.ToTable("BuildComponentBridge");
                 });
@@ -633,7 +626,7 @@ namespace PcShop.Migrations
 
                     b.HasOne("PcShop.Models.Base.PcComponent", "PcComponent")
                         .WithMany()
-                        .HasForeignKey("PcComponentId")
+                        .HasForeignKey("ComponentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
