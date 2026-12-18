@@ -21,7 +21,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    private async Task<IActionResult> Login(LoginRequest req)
+    public async Task<IActionResult> Login(LoginRequest req)
     {
         var user = await _Db.Users.FirstOrDefaultAsync(u => u.EmailAddress == req.Email);
 
