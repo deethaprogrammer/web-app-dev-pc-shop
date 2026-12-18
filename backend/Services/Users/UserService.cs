@@ -31,6 +31,7 @@ public class UserService : IUserService
     {
         var user = new User
         {
+            Name = dto.Name,
             Username = dto.Username,
             EmailAddress = dto.EmailAddress,
             RoleLevel = 1
@@ -48,6 +49,7 @@ public class UserService : IUserService
         var user = await _users.GetByIdAsync(id);
         if (user is null) return null;
 
+        user.Name = dto.Name;
         user.Username = dto.Username;
         user.EmailAddress = dto.EmailAddress;
         user.RoleLevel = dto.RoleLevel;
@@ -70,6 +72,7 @@ public class UserService : IUserService
     private static UserDto ToDto(User user) => new()
     {
         UserId = user.Id,
+        Name = user.Name,
         Username = user.Username,
         EmailAddress = user.EmailAddress,
         RoleLevel = user.RoleLevel,
