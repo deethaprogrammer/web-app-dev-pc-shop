@@ -15,6 +15,7 @@ export default function CreateAccount() {
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         setCreated(false);
+        setMessage("");
 
         if (password !== confirmPassword) {
             setMessage("Passwords do not match.");
@@ -32,7 +33,6 @@ export default function CreateAccount() {
                 throw await errorFromResponse(response);
             }
 
-            setMessage("");
             setCreated(true);
         } catch (error) {
             setMessage(error instanceof Error ? error.message : "Request failed.");
